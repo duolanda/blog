@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <meta name="description" content="{{ if .IsPage }}{{ .Plain | truncate 130 }}{{ else }}{{ site.Params.tagline }}{{ end }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/index.xml">
+  {{ with resources.Get "site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "site.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+</head>
+<body>
+<div id="canvas">
+  <script>try{if(localStorage.theme==='dark') document.getElementById('canvas').classList.add('dark')}catch{}</script>
+  <div id="frame"><div id="site">
+    <header>
+      {{ $name := partial "brand.html" . }}
+      {{ if .IsHome }}<h1>{{ $name }}</h1><p>{{ site.Params.tagline }}</p>{{ else }}{{ $name }}{{ end }}
+      <nav aria-label="主导航">
+        <a href="/" {{ if .IsHome }}aria-current="page"{{ end }}>首页</a>
+        <a href="/posts/" {{ if .IsSection }}aria-current="page"{{ end }}>文章列表</a>
+        <a href="/categories/" {{ if eq .Section "categories" }}aria-current="page"{{ end }}>分类</a>
+        <button id="lamp" hidden aria-label="切换明暗" aria-pressed="false">
+          <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path class="moon" d="M20.7 14.2a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/>
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m10 8h-2M12 20v2M2 12h2M5 5l1.4 1.4M19 5l-1.4 1.4M5 19l1.4-1.4M19 19l-1.4-1.4"/></g>
+          </svg>
+        </button>
+      </nav>
+    </header>
+    {{ block "main" . }}{{ end }}
+    <footer>
+      <span>© 2021–{{ now.Year }} duolanda</span>
+      <a href="https://github.com/duolanda">GitHub ↗</a>
+      <small><a href="https://beian.miit.gov.cn/">京ICP备2021030318号-1</a>
+        <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010802037768">京公网安备 11010802037768号</a></small>
+    </footer>
+  </div></div>
+  {{ if and .IsPage (findRE "<a " .TableOfContents 1) }}
+    <aside id="toc" aria-label="文章目录">
+      <button id="toggle" aria-expanded="false" aria-controls="outline"><span>本文目录</span><b>目录</b></button>
+      <div id="outline">{{ .TableOfContents }}</div>
+    </aside>
+  {{ end }}
+</div>
+<dialog id="zoom" aria-label="查看大图"><button aria-label="关闭">×</button><img alt=""></dialog>
+</body>
+</html>

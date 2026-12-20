@@ -1,0 +1,17 @@
+{{ define "main" }}
+<main class="reading">
+  <article>
+    <div class="headline">
+      <h1>{{ .Title }}</h1>
+      <div class="byline">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time>
+        {{ range .GetTerms "categories" }}<span>·</span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+      </div>
+    </div>
+    <div class="prose">{{ .Content }}</div>
+    <div class="next"><a href="/posts/">文章列表</a>
+      {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+    </div>
+  </article>
+</main>
+{{ end }}

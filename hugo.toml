@@ -1,0 +1,43 @@
+baseURL = "https://blog.duolanda.tech/"
+title = "飞's Space"
+languageCode = "zh-CN"
+defaultContentLanguage = "zh"
+hasCJKLanguage = true
+timeZone = "Asia/Shanghai"
+# Some course notes contain over 150 screenshots to encode on a cold build.
+timeout = "10m"
+enableRobotsTXT = true
+[params]
+  tagline = "给更多人带来快乐和便利！"
+  categoryOrder = ["文章","学习笔记","项目总结","踩坑","问题速查","游戏","北邮基建"]
+[taxonomies]
+  category = "categories"
+[permalinks.page]
+  posts = "/posts/:slug/"
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 5
+[markup.highlight]
+  noClasses = false
+  guessSyntax = false
+[markup.goldmark.parser]
+  autoHeadingIDType = "github"
+[markup.goldmark.renderer]
+  unsafe = false
+[outputs]
+  home = ["HTML","RSS"]
+  section = ["HTML"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+# Only publish attachments referenced by the Markdown image hook.
+[[module.mounts]]
+  source = "content"
+  target = "content"
+  excludeFiles = ["**/*.assets/**"]
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "content/posts"
+  target = "assets/posts"
+  includeFiles = ["**/*.assets/**"]

@@ -1,0 +1,9 @@
+<div class="groups">
+  {{ $names := site.Params.categoryOrder }}
+  {{ range site.Taxonomies.categories }}{{ $names = $names | append .Page.Title }}{{ end }}
+  {{ range uniq $names }}
+    {{ with site.GetPage (printf "/categories/%s" .) }}
+      <a href="{{ .RelPermalink }}" {{ if eq .RelPermalink $.RelPermalink }}aria-current="true"{{ end }}>{{ .Title }}</a>
+    {{ end }}
+  {{ end }}
+</div>

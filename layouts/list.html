@@ -1,0 +1,13 @@
+{{ define "main" }}
+<main class="listing">
+  {{ if eq .Section "categories" }}
+    <h1>分类{{ if eq .Kind "term" }} · {{ .Title }}{{ end }}</h1>
+    {{ partial "categories.html" . }}
+  {{ else }}<h1>{{ .Title }}</h1>{{ end }}
+  {{ $pages := .RegularPages }}
+  {{ if eq .Kind "taxonomy" }}{{ $pages = site.RegularPages }}{{ end }}
+  {{ range $pages.GroupByDate "2006" }}
+    <section><h2>{{ .Key }}</h2>{{ partial "rows.html" .Pages }}</section>
+  {{ end }}
+</main>
+{{ end }}
