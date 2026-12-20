@@ -10,10 +10,17 @@ const icon = {
 const symbol = id => svg('24 24',icon[id],'icon');
 
 const flight = svg('240 130',`
-  <path stroke-dasharray="4 5" stroke-width="1.6" d="M6 107c42 18 87-4 86-28-1-19-32-15-25 8 8 25 64 24 97-33"/>
-  <g transform="rotate(-10 174 51)" stroke-width="2.3">
+  <defs>
+    <linearGradient id="wing" x1="0" y1="1" x2=".85" y2="0">
+      <stop stop-color="currentColor" stop-opacity=".28"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity=".04"/>
+    </linearGradient>
+  </defs>
+  <path stroke-dasharray="4 5" opacity=".8" stroke-width="1.8" d="M6 107c42 18 87-4 86-28-1-19-32-15-25 8 8 25 64 24 97-33"/>
+  <g transform="rotate(-10 174 51)" stroke-width="2.2">
     <path fill="var(--paper)" d="m128 42 90-22-40 63-14-25-15 12 2-19Z"/>
-    <path fill="currentColor" opacity=".18" d="m151 51 67-31-54 38-15 12Z"/>
+    <path fill="url(#wing)" d="M218 20l-40 63-14-25Z"/>
+    <path fill="currentColor" opacity=".45" d="m151 51 67-31-54 38-15 12Z"/>
     <path d="m149 70 9-15 60-35-67 31m13 7 54-38"/>
   </g>
   <path d="m123 18-3-9m-8 17-8-6m28-3 2-8M202 88v12m-6-6h12M35 51v10m-5-5h10"/>

@@ -7,6 +7,7 @@
   <title>飞's Space</title>
   <link rel="icon" href="../.vuepress/public/favicon.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="designs.css">
 </head>
 <body>
   <div id="canvas">
@@ -16,6 +17,25 @@
       <div id="outline"></div>
     </aside>
   </div>
+  <aside id="compare" aria-label="切换原型" hidden>
+    <button data-style="a2" title="上一版">A2</button>
+    <button data-style="a3" title="瑞士平面">A3</button>
+    <button data-style="a4" title="日系现代">A4</button>
+    <button data-style="a5" title="当代独立">A5</button>
+    <button data-style="a6" title="居中书名">A6</button>
+    <select name="font" aria-label="站名字体">
+      <option value="times">Noto 宋体 × Times</option>
+      <option value="garamond">霞鹜新致宋＋ × Garamond</option>
+      <option value="palatino">霞鹜文楷 × Palatino</option>
+      <option value="georgia">方正风雅宋 × Georgia</option>
+    </select>
+    <select name="ink" aria-label="强调色">
+      <option value="orange">橙红</option>
+      <option value="pine">松绿</option>
+    </select>
+    <button id="device" aria-label="切换手机宽度" aria-pressed="false">窄屏</button>
+    <button id="collapse" aria-label="隐藏或展开工具栏" title="隐藏或展开 · Esc">×</button>
+  </aside>
   <dialog id="zoom" aria-label="查看大图"><button aria-label="关闭">×</button><img alt=""></dialog>
   <script src="articles.js"></script>
   <script src="art.js"></script>
