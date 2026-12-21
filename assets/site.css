@@ -197,7 +197,7 @@ dialog button{position:fixed;right:14px;top:14px;width:42px;height:42px;border-r
 
 /* Masthead, index and reading column */
 #canvas{
-  --paper:#f9f8f2;--ink:#202924;--body:#343c38;--muted:#646c65;
+  --paper:#fff;--ink:#222;--body:#383838;--muted:#686868;
   --accent:#c74418;
   --book:Georgia,"Noto Serif SC","Songti SC",STSong,serif;
   --width:740px;
