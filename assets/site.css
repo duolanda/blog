@@ -1,7 +1,17 @@
 *{box-sizing:border-box}
+/* Prefer Chinese punctuation metrics for curly quotes, even before Segoe UI. */
+@font-face{
+  font-family:"Chinese Quote";
+  src:local("PingFang SC"),local("PingFangSC-Regular"),
+      local("Noto Sans SC"),local("NotoSansSC-Regular"),
+      local("Noto Sans CJK SC"),local("NotoSansCJKsc-Regular"),
+      local("Microsoft YaHei"),local("SimSun");
+  unicode-range:U+2018-2019,U+201C-201D;
+}
 :root{
-  --sans:"Segoe UI","PingFang SC","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
-  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --cjk:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei";
+  --sans:"Chinese Quote","Segoe UI",var(--cjk),"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:SFMono-Regular,Consolas,"Liberation Mono",Menlo,Courier,monospace,var(--cjk);
   font-family:var(--sans);
 }
 body,h1,h2,h3,p,ul,figure,blockquote{margin:0}
@@ -158,7 +168,7 @@ dialog::backdrop{background:#030d18ea}
 dialog img{display:block;max-width:96vw;max-height:93dvh;object-fit:contain}
 dialog button{position:fixed;right:14px;top:14px;width:42px;height:42px;border-radius:50%;background:#152332bc;font:28px Arial}
 #canvas{
-  --serif:"Times New Roman","Noto Serif SC","Songti SC",STSong,serif;
+  --serif:"Times New Roman","Fei Serif SC","Noto Serif SC","Songti SC",STSong,serif;
   --link:var(--accent);
   --rule:color-mix(in srgb,var(--ink) 17%,transparent);
   --soft:color-mix(in srgb,var(--ink) 5%,transparent);
@@ -199,7 +209,6 @@ dialog button{position:fixed;right:14px;top:14px;width:42px;height:42px;border-r
 #canvas{
   --paper:#fff;--ink:#222;--body:#383838;--muted:#686868;
   --accent:#c74418;
-  --book:Georgia,"Noto Serif SC","Songti SC",STSong,serif;
   --width:740px;
   &.dark{
     --paper:#191f1d;--ink:#f1f1e7;--body:#d8dfd9;--muted:#a6b3ab;
@@ -237,19 +246,19 @@ dialog button{position:fixed;right:14px;top:14px;width:42px;height:42px;border-r
   & .previews li{padding:32px 0 31px}
   & .previews li+li{border-top:1px solid var(--rule)}
   & .previews li>div{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
-  & .previews h2{font:600 26px/1.5 var(--book);letter-spacing:.015em}
+  & .previews h2{font:600 26px/1.5 var(--sans);letter-spacing:.015em}
   & .previews p{max-width:var(--width);margin-top:12px;color:var(--body);font-size:16px;line-height:1.95;letter-spacing:.015em}
   & .previews a,& .rows a span{transition:color .16s}
   & .previews a:hover,& .rows a:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em}
   & .home .rows{margin-top:7px;padding-top:14px;border-color:var(--ink)}
   & .rows li{border:none}
-  & .rows a{font:500 19px/1.6 var(--book);letter-spacing:.015em;padding-block:11px}
+  & .rows a{font:500 19px/1.6 var(--sans);letter-spacing:.015em;padding-block:11px}
   & .rows a:hover time{color:var(--accent)}
   & .more{width:fit-content;margin:14px 0 0 auto;letter-spacing:.07em}
   & .groups{gap:8px 36px;margin-top:24px;font-size:15px;letter-spacing:.04em}
   & .groups a[aria-current]{font-weight:600}
   & footer{border-top:2px solid var(--ink);letter-spacing:.025em;margin-top:62px}
-  & .listing h1,& .headline h1{font:600 34px/1.5 var(--book);letter-spacing:.025em}
+  & .listing h1,& .headline h1{font:600 34px/1.5 var(--sans);letter-spacing:.025em}
   & .listing h1{margin-bottom:46px}
   & .listing h2{font-size:17px;letter-spacing:.075em;font-variant-numeric:tabular-nums}
   & .listing .rows{border:0}
@@ -257,7 +266,7 @@ dialog button{position:fixed;right:14px;top:14px;width:42px;height:42px;border-r
   & .byline{letter-spacing:.05em}
   & .byline a{color:var(--link)}
   & .prose{font-size:18px;line-height:2;letter-spacing:.018em}
-  & .prose :is(h2,h3,h4){font-family:var(--book);letter-spacing:.04em;font-weight:640}
+  & .prose :is(h2,h3,h4){letter-spacing:.04em;font-weight:640}
   & .prose blockquote{border-left:2px solid var(--accent);color:var(--muted)}
   & .prose :is(figure,.table-wrap,pre){margin-block:1.9em}
   & .prose :is(pre,code){letter-spacing:normal}

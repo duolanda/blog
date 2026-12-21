@@ -25,6 +25,12 @@ categories:
 - 正文从二级标题开始。首页最近三篇取首段作摘录，较长时截取首句。需要指定摘录时在开头增加 description。
 - 需要暂时隐藏的文章加上 `draft: true`。
 
+## 字体
+
+标题和正文使用本机字体。中文依次选用苹方、Noto Sans SC（含 Noto Sans CJK SC）和微软雅黑，英文优先使用 Segoe UI。
+
+只有站名的「飞」使用站内字体 `assets/fonts/fei.woff2`，取自 [Noto Serif SC](https://github.com/notofonts/noto-cjk/tree/985fa52c81c1d6692ccdd82bc3656e8fb932fd89/google-fonts)，许可见 `static/fonts/OFL.txt`。写文章和构建时均无需生成字体。
+
 ## 图片和注释
 
 图片放到文章旁边的同名 .assets 文件夹，使用相对链接。路径中的空格可写成 %20。无图时无需创建文件夹。

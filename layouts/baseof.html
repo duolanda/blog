@@ -8,6 +8,19 @@
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" href="/favicon.png">
   <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/index.xml">
+  {{ with resources.Get "fonts/fei.woff2" }}
+    {{ $font := . | fingerprint }}
+    <link rel="preload" href="{{ $font.RelPermalink }}" as="font" type="font/woff2" crossorigin>
+    <style>
+      @font-face {
+        font-family: "Fei Serif SC";
+        src: url("{{ $font.RelPermalink }}") format("woff2");
+        font-weight: 200 900;
+        font-display: swap;
+        unicode-range: U+98DE;
+      }
+    </style>
+  {{ end }}
   {{ with resources.Get "site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
   {{ with resources.Get "site.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
 </head>
