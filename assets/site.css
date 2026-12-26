@@ -313,7 +313,7 @@ footer small{width:100%;display:flex;gap:8px 20px;flex-wrap:wrap;font-size:12px}
  #canvas:not(.enhanced){overflow:auto}
 }
 @container(max-width:760px){
- #canvas #site,#canvas #site:not(:has(article)){width:calc(100% - 40px);padding:10px 0 28px}
+ #canvas #site,#canvas #site:not(:has(article)){width:calc(100% - 48px);padding:10px 0 28px}
  #canvas header{padding:13px 0}
  #canvas .brand{font-size:clamp(20px,5vw,28px)}
  #canvas header nav,#canvas header:has(+.home) nav{gap:clamp(10px,3.5vw,22px);font-size:13px}
@@ -328,7 +328,7 @@ footer small{width:100%;display:flex;gap:8px 20px;flex-wrap:wrap;font-size:12px}
  #canvas .previews p{font-size:15px;margin-top:8px}
  #canvas .listing,#canvas .reading{padding-top:30px}
  #canvas .listing h1,#canvas .headline h1{font-size:26px}
- #canvas .prose{font-size:16.5px;line-height:1.9}
+ #canvas .prose{font-size:15px;line-height:1.8}
  #canvas .headline{margin-bottom:26px;padding-bottom:18px}
  #canvas .next{font-size:13px;align-items:start}
  td,th{padding:8px 10px}
