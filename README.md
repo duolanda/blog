@@ -1,6 +1,6 @@
 # 飞's Space 写作与预览
 
-在仓库根目录运行 Hugo Extended，迁移时使用的版本是 0.153.5。Hugo 不需要 Node 或 VuePress 依赖。
+在仓库根目录运行 Hugo Extended 0.173.1。用 `hugo version` 核对本机版本。Hugo 不需要 Node 或 VuePress 依赖。
 
 - `hugo server -D` 启动本地预览，包含草稿。浏览器打开 <http://localhost:1313/>。
 - `hugo --panicOnWarning` 构建正式站点。发布内容是 `public/` 里的静态文件，包括 CNAME 和 .nojekyll。
@@ -48,8 +48,8 @@ categories:
 
 同一段内两张图片用空格隔开可并排显示。提示框支持 NOTE、TIP、IMPORTANT、WARNING、CAUTION。正文使用 Markdown，原始 HTML 默认关闭。
 
-开发预览直接使用原图。正式构建对宽度超过 900 像素的 PNG 和 JPEG 生成 WebP 预览，点击可打开原图。首次构建耗时较长，后续复用 Hugo 缓存。
+开发预览直接使用原图。正式构建为正文中的本地 PNG 和 JPEG 生成 AVIF 预览，等比限制在 1480 × 4000 像素以内，小图不放大。质量为 Q75，使用 `text` 提示保留 4:4:4 色度采样。点击图片或浏览器不支持 AVIF 时使用原图。首次构建耗时较长，后续复用 Hugo 缓存。
 
 ## Cloudflare Pages
 
-项目名为 blog。构建命令使用 `hugo`，输出目录使用 `public`，环境变量 `HUGO_VERSION` 设为 `0.153.5`。正式站点地址在 hugo.toml 中配置为 https://blog.duolanda.tech/。
+项目名为 blog。生产和预览环境的 `HUGO_VERSION` 均设为 `0.173.1`。启用 Build cache，构建命令使用 `hugo --cacheDir=$PWD/.cache`，输出目录使用 `public`。正式站点地址在 hugo.toml 中配置为 https://blog.duolanda.tech/。

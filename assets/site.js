@@ -123,11 +123,12 @@ for(const image of site.querySelectorAll('.prose img')){
   const button=document.createElement('button');
   button.className='magnify';
   button.setAttribute('aria-label','查看大图 · '+image.alt);
-  image.before(button);
-  button.append(image);
+  const preview=image.closest('picture')||image;
+  preview.before(button);
+  button.append(preview);
   button.onclick=()=>{
     const full=zoom.querySelector('img');
-    full.src=image.dataset.original||image.src;
+    full.src=image.src;
     full.alt=image.alt;
     zoom.showModal();
   };

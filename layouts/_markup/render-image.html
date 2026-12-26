@@ -1,21 +1,23 @@
 {{- $src := .Destination -}}
 {{- $size := "" -}}
-{{- $original := "" -}}
+{{- $avif := "" -}}
 {{- if not (urls.Parse $src).IsAbs -}}
   {{- $path := path.Join .Page.File.Dir (urls.PathUnescape $src) -}}
   {{- with resources.Get $path -}}
     {{- $target := path.Join "media" ($.Page.Slug | default $.Page.File.ContentBaseName) (path.Base $path) -}}
     {{- $img := resources.Copy $target . -}}
     {{- $src = $img.RelPermalink -}}
-    {{- if and hugo.IsProduction (in (slice "jpeg" "png") .MediaType.SubType) (gt .Width 900) -}}
-      {{- $original = $src -}}
-      {{- $preview := .Process "fit 1480x4000 webp q86" -}}
-      {{- $src = (resources.Copy (printf "%s.webp" $target) $preview).RelPermalink -}}
+    {{- if and hugo.IsProduction (in (slice "jpeg" "png") .MediaType.SubType) -}}
+      {{- /* The text hint selects 4:4:4 chroma sampling, including for photos. */ -}}
+      {{- $preview := .Process "fit 1480x4000 avif q75 text" -}}
+      {{- $avif = (resources.Copy (printf "%s.avif" $target) $preview).RelPermalink -}}
     {{- end -}}
     {{- $size = printf "width=%q height=%q" (string .Width) (string .Height) -}}
   {{- else -}}
     {{- errorf "Missing image: %s" $path -}}
   {{- end -}}
 {{- end -}}
-<img src="{{ $src }}" {{ with $original }}data-original="{{ . }}"{{ end }} {{ $size | safeHTMLAttr }} loading="lazy" decoding="async" alt="{{ .PlainText }}">
+{{- with $avif }}<picture><source type="image/avif" srcset="{{ . }}">{{ end -}}
+<img src="{{ $src }}" {{ $size | safeHTMLAttr }} loading="lazy" decoding="async" alt="{{ .PlainText }}">
+{{- if $avif }}</picture>{{ end -}}
 {{- with .Title }}<small class="caption">{{ . }}</small>{{ end -}}

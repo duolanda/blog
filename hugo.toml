@@ -1,6 +1,6 @@
 baseURL = "https://blog.duolanda.tech/"
 title = "飞's Space"
-languageCode = "zh-CN"
+locale = "zh-CN"
 defaultContentLanguage = "zh"
 hasCJKLanguage = true
 timeZone = "Asia/Shanghai"
@@ -11,6 +11,8 @@ enableRobotsTXT = true
 [caches.images]
   dir = ":cacheDir/images"
   maxAge = -1
+[module.hugoVersion]
+  min = "0.173.1"
 [params]
   tagline = "给更多人带来快乐和便利！"
   categoryOrder = ["文章","学习笔记","项目总结","踩坑","问题速查","游戏","北邮基建"]
@@ -37,11 +39,11 @@ enableRobotsTXT = true
 [[module.mounts]]
   source = "content"
   target = "content"
-  excludeFiles = ["**/*.assets/**"]
+  files = ["! **/*.assets/**"]
 [[module.mounts]]
   source = "assets"
   target = "assets"
 [[module.mounts]]
   source = "content/posts"
   target = "assets/posts"
-  includeFiles = ["**/*.assets/**"]
+  files = ["**/*.assets/**"]
