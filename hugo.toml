@@ -7,6 +7,10 @@ timeZone = "Asia/Shanghai"
 # Some course notes contain over 150 screenshots to encode on a cold build.
 timeout = "10m"
 enableRobotsTXT = true
+# Cloudflare Pages persists .cache when built with --cacheDir=$PWD/.cache.
+[caches.images]
+  dir = ":cacheDir/images"
+  maxAge = -1
 [params]
   tagline = "给更多人带来快乐和便利！"
   categoryOrder = ["文章","学习笔记","项目总结","踩坑","问题速查","游戏","北邮基建"]
