@@ -1,6 +1,6 @@
 # 飞's Space 写作与预览
 
-在仓库根目录运行 Hugo Extended 0.173.1。用 `hugo version` 核对本机版本。Hugo 不需要 Node 或 VuePress 依赖。
+在仓库根目录运行 Hugo Extended 0.173.2。用 `hugo version` 核对本机版本。Hugo 不需要 Node 或 VuePress 依赖。
 
 - `hugo server -D` 启动本地预览，包含草稿。浏览器打开 <http://localhost:1313/>。
 - `hugo --panicOnWarning` 构建正式站点。发布内容是 `public/` 里的静态文件，包括 CNAME 和 .nojekyll。
@@ -52,4 +52,4 @@ categories:
 
 ## Cloudflare Pages
 
-项目名为 blog。生产和预览环境的 `HUGO_VERSION` 均设为 `0.173.1`。启用 Build cache，构建命令使用 `hugo --cacheDir=$PWD/.cache`，输出目录使用 `public`。正式站点地址在 hugo.toml 中配置为 https://blog.duolanda.tech/。
+项目名为 blog。生产和预览环境的 `HUGO_VERSION` 均设为 `0.173.2`。启用 Build cache，构建命令使用 `hugo --cacheDir=$PWD/.cache`，输出目录使用 `public`。正式站点地址在 hugo.toml 中配置为 https://blog.duolanda.tech/。

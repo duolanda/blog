@@ -12,7 +12,7 @@ enableRobotsTXT = true
   dir = ":cacheDir/images"
   maxAge = -1
 [module.hugoVersion]
-  min = "0.173.1"
+  min = "0.173.2"
 [params]
   tagline = "给更多人带来快乐和便利！"
   categoryOrder = ["文章","学习笔记","项目总结","踩坑","问题速查","游戏","北邮基建"]
