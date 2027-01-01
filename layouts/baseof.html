@@ -44,12 +44,16 @@
       </nav>
     </header>
     {{ block "main" . }}{{ end }}
+    {{ if .IsHome }}
     <footer>
-      <span>© 2021–{{ now.Year }} duolanda</span>
-      <a href="https://github.com/duolanda">GitHub ↗</a>
+      <span>© {{ now.Year }} duolanda</span>
+      <a href="https://github.com/duolanda">GitHub <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+        <path d="M3 13 13 3M5 3h8v8"/>
+      </svg></a>
       <small><a href="https://beian.miit.gov.cn/">京ICP备2021030318号-1</a>
         <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010802037768">京公网安备 11010802037768号</a></small>
     </footer>
+    {{ end }}
   </div></div>
   {{ if and .IsPage (findRE "<a " .TableOfContents 1) }}
     <aside id="toc" aria-label="文章目录">
