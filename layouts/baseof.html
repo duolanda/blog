@@ -35,10 +35,15 @@
         <a href="/" {{ if .IsHome }}aria-current="page"{{ end }}>首页</a>
         <a href="/posts/" {{ if .IsSection }}aria-current="page"{{ end }}>文章列表</a>
         <a href="/categories/" {{ if eq .Section "categories" }}aria-current="page"{{ end }}>分类</a>
-        <button id="lamp" hidden aria-label="切换明暗" aria-pressed="false">
-          <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-            <path class="moon" d="M20.7 14.2a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/>
-            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m10 8h-2M12 20v2M2 12h2M5 5l1.4 1.4M19 5l-1.4 1.4M5 19l1.4-1.4M19 19l-1.4-1.4"/></g>
+        <button id="lamp" hidden aria-label="深色模式" aria-pressed="false">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+            <defs>
+              <clipPath id="classic-clip"><path d="M0 0h25a1 1 0 0010 10v14H0Z"/></clipPath>
+            </defs>
+            <g stroke="currentColor" stroke-linecap="round">
+              <circle cx="12" cy="12" r="5" fill="currentColor" clip-path="url(#classic-clip)"/>
+              <path class="rays" fill="none" stroke-width="2" d="M12 1.4v2.4M20.3 3.7l-2.5 2.5M22.6 12h-2.4M12 22.6v-2.4M1.4 12h2.4M20.3 20.3l-2.5-2.5M3.7 20.3l2.5-2.5M3.7 3.7l2.5 2.5"/>
+            </g>
           </svg>
         </button>
       </nav>

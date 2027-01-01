@@ -109,11 +109,15 @@ function highlight() {
 }
 const lamp = $('#lamp');
 const canvas = $('#canvas');
+function updateLamp(dark){
+  lamp.setAttribute('aria-pressed',dark);
+  lamp.title=dark?'切换至浅色模式':'切换至深色模式';
+}
+updateLamp(canvas.classList.contains('dark'));
 lamp.hidden=false;
-lamp.setAttribute('aria-pressed',canvas.classList.contains('dark'));
 lamp.onclick=()=>{
   const dark=canvas.classList.toggle('dark');
-  lamp.setAttribute('aria-pressed',dark);
+  updateLamp(dark);
   try { localStorage.theme=dark?'dark':'light'; } catch {}
 };
 

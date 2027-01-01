@@ -44,7 +44,18 @@ header{position:sticky;z-index:2}
 header nav a,#lamp{padding:7px 14px;border-radius:9px;line-height:22px}
 header nav a[aria-current]{color:var(--link);background:var(--soft);font-weight:650}
 #lamp{display:grid;place-items:center;width:36px;height:36px;padding:0;font-size:18px}
-#lamp:hover,header nav a:hover{background:var(--soft);color:var(--link)}
+header nav a:hover{background:var(--soft);color:var(--link)}
+@media(hover:hover){
+  #lamp:hover{background:var(--soft);color:var(--link)}
+}
+/* Classic by Alfie Jones (MIT) — https://toggles.dev/toggles/classic */
+#lamp circle,#lamp .rays{transform-origin:center;transform-box:view-box}
+.dark #lamp circle{transform:scale(1.7)}
+.dark #lamp .rays{transform:scale(0);opacity:0}
+.dark #classic-clip path{d:path("M0 2h13a1 1 0 0010 10v14H0Z")}
+@supports not (d:path("M0 0")){
+  .dark #classic-clip path{transform:translate(-13px,2px)}
+}
 h1,h2,h3{font-weight:680;line-height:1.45;color:var(--ink)}
 h1{font-size:33px;letter-spacing:-.035em;text-wrap:balance}
 h2{font-size:21px;letter-spacing:-.025em}
@@ -159,6 +170,10 @@ tbody tr:hover{background:var(--soft)}
   #outline:before,.enhanced #toggle[aria-expanded=false]+#outline{display:none}
 }
 @media(prefers-reduced-motion:no-preference){
+  #lamp circle,#classic-clip path{transition:transform .4s cubic-bezier(.4,0,.2,1),d .4s cubic-bezier(.4,0,.2,1)}
+  .dark #classic-clip path{transition-delay:60ms}
+  #lamp .rays{transition:transform .4s,opacity .4s;transition-delay:60ms}
+  .dark #lamp .rays{transition-delay:0s}
   a,button,.more .icon,tbody tr{
     transition:color .15s ease, background-color .15s ease, border-color .15s ease, transform .15s ease, text-decoration-color .15s ease;
   }
@@ -275,7 +290,6 @@ dialog button{position:fixed;right:14px;top:14px;width:42px;height:42px;border-r
   & .note-pop{border-radius:5px;letter-spacing:normal}
 }
 
-#canvas:not(.dark) .sun,.dark .moon{display:none}
 #outline ul{list-style:none;padding:0}
 #outline ul ul a{padding-left:27px;font-size:13px}
 #outline ul ul ul a{padding-left:40px}
